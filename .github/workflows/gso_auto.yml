@@ -27,7 +27,7 @@ jobs:
     - name: Install dependencies
       run: |
         pip install --upgrade pip
-        pip install pandas requests pytz urllib3
+        pip install pandas requests pytz urllib3 cloudscraper
         
     - name: Run Python Script and Commit Changes
       run: |
@@ -48,9 +48,9 @@ jobs:
           git commit -m "Update data - $(date +'%Y-%m-%d %H:%M:%S')"
           pushed=0
           for i in 1 2 3 4 5; do
-            if git push origin HEAD:master; then pushed=1; break; fi
-            echo "Push rejected (attempt $i of 5): rebasing onto the latest master and retrying"
-            git pull --rebase --autostash origin master || exit 1
+            if git push origin HEAD:${GITHUB_REF_NAME}; then pushed=1; break; fi
+            echo "Push rejected (attempt $i of 5): rebasing onto the latest ${GITHUB_REF_NAME} and retrying"
+            git pull --rebase --autostash origin ${GITHUB_REF_NAME} || exit 1
             sleep $((RANDOM % 5 + 2))
           done
           [ "$pushed" = 1 ] || { echo "Push failed after 5 attempts"; exit 1; }
