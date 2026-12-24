@@ -4,7 +4,10 @@ on:
   # push:
   #  branches: [ master ] 
   schedule:
-    - cron: '15 * * * *' 
+    # 3 tries a day, 6 hours apart (07:15, 13:15, 19:15 UTC = 15:15, 21:15, 03:15 MYT).
+    # If all 3 fail, nothing more happens until the next day's first try.
+    # All 3 ask GSO for the same day, so the 19:15 UTC try also picks up that day's last hours.
+    - cron: '15 7,13,19 * * *'
   workflow_dispatch:  # Allows manual trigger from GitHub UI
   
 jobs:
@@ -30,10 +33,19 @@ jobs:
         pip install pandas requests pytz urllib3
         
     - name: Run Python Script and Commit Changes
+      id: fetch
+      # A failed try (e.g. GSO's site refusing GitHub) must not turn the run red,
+      # so GitHub sends no failure email. The next scheduled try runs as usual.
+      continue-on-error: true
       run: |
         python gso_auto.py
-        
+
+    - name: Note a failed try
+      if: steps.fetch.outcome == 'failure'
+      run: echo "::warning::GSO fetch failed on this try; skipping the commit. The next scheduled try will run as usual."
+
     - name: Commit and Push Changes
+      if: steps.fetch.outcome == 'success'
       run: |
         cd data_gso
         git config --local user.email "booluckgmie@gmail.com"
