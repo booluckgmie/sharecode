@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bursa Newsroom API</title>
+<meta name="description" content="Unofficial JSON mirror of Bursa Malaysia's investor-relations newsroom: endpoints, data files and a searchable list of announcements.">
+<style>
+  :root {
+    color-scheme: light;
+    --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,0.10); --wash:#f0efec;
+    --s1:#2a78d6; --warn:#a15c00;
+    --font: system-ui,-apple-system,"Segoe UI",sans-serif; --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+      --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10); --wash:#232322; --s1:#3987e5; --warn:#e0a040;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10); --wash:#232322; --s1:#3987e5; --warn:#e0a040;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--page); color:var(--ink); font:15px/1.45 var(--font); }
+  a { color:var(--s1); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 16px 48px; }
+  header.top { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between; padding:22px 0 18px; }
+  .brand { display:flex; flex-direction:column; }
+  .brand h1 { font-size:20px; margin:0; letter-spacing:-0.01em; }
+  .brand span { color:var(--ink-2); font-size:13px; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; color:var(--ink-2); font-size:13px; }
+  .pill { border:1px solid var(--ring); background:var(--surface); border-radius:999px; padding:4px 11px; }
+  .pill.warn { color:var(--warn); }
+  button, input, select { font:inherit; color:inherit; }
+  .btn { border:1px solid var(--ring); background:var(--surface); border-radius:8px; padding:5px 11px; cursor:pointer; text-decoration:none; color:var(--ink); display:inline-block; }
+  .btn:hover { background:var(--wash); }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline:2px solid var(--s1); outline-offset:2px; }
+
+  .card { background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:16px 18px; min-width:0; margin-bottom:14px; }
+  .card h2 { font-size:15px; margin:0 0 4px; font-weight:600; }
+  .card .sub { color:var(--ink-2); font-size:13px; margin:0 0 10px; }
+  .note { color:var(--muted); font-size:12.5px; margin:8px 0 0; }
+  .notice { border:1px solid var(--ring); border-left:3px solid var(--warn); border-radius:8px; padding:8px 12px; margin:0 0 14px; background:var(--surface); font-size:13.5px; }
+  code, pre { font-family:var(--mono); font-size:12.5px; }
+  code { background:var(--wash); border-radius:5px; padding:1px 5px; }
+  pre { background:var(--wash); border-radius:10px; padding:10px 12px; overflow-x:auto; margin:8px 0; }
+  pre code { background:none; padding:0; }
+
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--grid); vertical-align:top; }
+  th { font-weight:600; color:var(--ink-2); font-size:13px; white-space:nowrap; }
+  td.nowrap { white-space:nowrap; }
+  table.docs td code { white-space:nowrap; }
+  td .muted { color:var(--muted); font-size:12px; display:block; }
+  .tag { display:inline-block; border:1px solid var(--ring); border-radius:6px; padding:0 7px; font-size:12px; color:var(--ink-2); white-space:nowrap; }
+  @media (max-width: 640px) { .tablewrap table:not(.docs) { min-width: 520px; } }
+
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin-bottom:10px; }
+  input[type=search], select { border:1px solid var(--ring); background:var(--page); border-radius:8px; padding:6px 10px; }
+  input[type=search] { min-width:220px; flex:1 1 220px; }
+  label.chk { display:inline-flex; gap:6px; align-items:center; color:var(--ink-2); font-size:13px; cursor:pointer; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .chip { border:1px solid var(--ring); background:var(--surface); border-radius:999px; padding:3px 10px; font-size:13px; cursor:pointer; color:var(--ink-2); }
+  .chip:hover { background:var(--wash); }
+  .chip[aria-pressed="true"] { background:var(--wash); color:var(--ink); font-weight:600; }
+  .chip[aria-pressed="true"]::before { content:"✓ "; }
+  .chip:focus-visible { outline:2px solid var(--s1); outline-offset:2px; }
+  .err { padding:24px; border:1px dashed var(--axis); border-radius:12px; color:var(--ink-2); }
+  footer { margin-top:26px; color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1>Bursa Newsroom API</h1><span>Unofficial JSON mirror of Bursa Malaysia’s investor-relations announcements</span></div>
+    <div class="meta">
+      <a class="btn" href="./">← PN17 Watch</a>
+      <span class="pill" id="fresh">Loading…</span>
+      <button class="btn" id="theme" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    </div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <footer>Unofficial and not affiliated with Bursa Malaysia. Confirm every item against its Bursa source link. For information only — not investment advice.</footer>
+</div>
+
+<script>
+"use strict";
+const SRC = "https://raw.githubusercontent.com/booluckgmie/bursamy/main/data/";   // the API's data files, published by its collector
+const REPO = "https://github.com/booluckgmie/bursamy";
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const CATS = { "financial-result":"Financial results", "annual-report":"Annual reports", "entitlement":"Entitlements", "corporate-info":"Corporate info",
+  "shareholding":"Shareholding", "listing-circular":"Listing circulars", "circular":"Circulars", "announcement":"Announcements", "other":"Other" };
+const PAGE = 50;
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs, ...kids) {                      // text only (textContent), so scraped titles can never inject markup
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+function fmtDate(iso) { const d = new Date(iso + "T00:00:00Z"); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }
+function safeUrl(u) { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch (_) { return null; } }
+function ago(ts) {
+  const hrs = Math.max(0, (Date.now() - Date.parse(ts)) / 3600000);
+  return hrs < 1 ? "less than an hour ago" : hrs < 48 ? `${Math.round(hrs)} hours ago` : `${Math.floor(hrs / 24)} days ago`;
+}
+
+const state = { q: "", year: "all", cat: "all", removed: false, shown: PAGE, log: null, logOpen: false };
+let IDX = [], HEALTH = null;
+
+async function getJSON(name) { const r = await fetch(SRC + name, { cache: "no-cache" }); if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json(); }
+
+/* ---------- docs ---------- */
+function docsCard() {
+  const rows = [
+    ["/notices", "List and search. Parameters: q (title), year, category, date_from, date_to, has_attachments, include_removed, sort, limit (≤ 200), offset."],
+    ["/notices/{id}", "One record with the full text. Add ?include_versions=true for superseded versions."],
+    ["/changes", "Event log: notice.created, updated, removed, restored."],
+    ["/years", "Stored notices per year."],
+    ["/info", "Counts, newest notice and data freshness."],
+    ["/health", "Collector status: ok, blocked, last_success_at, age_days."],
+  ];
+  return h("section", { class: "card", "aria-labelledby": "c-docs" },
+    h("h2", { id: "c-docs" }, "What this is"),
+    h("p", { class: "sub" }, "Bursa Malaysia’s newsroom, copied into versioned JSON by a collector and served as a read-only API. Nothing is deleted: an edited notice keeps its old text, and a notice that disappears from Bursa’s list is flagged as removed with the HTTP status of its page."),
+    h("div", { class: "tablewrap" }, h("table", { class: "docs" },
+      h("thead", {}, h("tr", {}, h("th", {}, "GET endpoint"), h("th", {}, "Purpose"))),
+      h("tbody", {}, rows.map(([p, d]) => h("tr", {}, h("td", { class: "nowrap" }, h("code", {}, p)), h("td", {}, d)))))),
+    h("p", { class: "note" }, "Categories: ", Object.keys(CATS).join(", "), ". Every record carries ", h("code", {}, "body_hash"), " and ", h("code", {}, "content_hash"), " (SHA-256) so tampering with stored data is detectable."),
+    h("h2", { style: "margin-top:14px" }, "Use it"),
+    h("p", { class: "sub" }, "The data is committed to GitHub and readable right now, no key needed:"),
+    h("pre", {}, h("code", {}, `curl ${SRC}index.json        # every notice, summary fields\ncurl ${SRC}notices/2026.json # full records with text, per year\ncurl ${SRC}changes.jsonl     # event log, one JSON object per line\ncurl ${SRC}health.json       # collector status`)),
+    h("p", { class: "note" }, "To serve the endpoints above yourself: ", h("code", {}, "pip install -r requirements.txt && uvicorn api.index:app"), " from ", h("a", { href: REPO, target: "_blank", rel: "noopener" }, "the repository"), ". A hosted endpoint is not published yet."));
+}
+
+/* ---------- browse ---------- */
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return IDX.filter(r => (state.removed || r.listed !== false)
+    && (state.year === "all" || String(r.year) === state.year)
+    && (state.cat === "all" || r.category === state.cat)
+    && (!q || (r.title || "").toLowerCase().includes(q)))
+    .sort((a, b) => (b.published_date || "").localeCompare(a.published_date || "") || Number(b.id) - Number(a.id));
+}
+function browseCard() {
+  const years = [...new Set(IDX.map(r => String(r.year)))].sort().reverse();
+  const counts = {};
+  IDX.forEach(r => { if (state.removed || r.listed !== false) counts[r.category] = (counts[r.category] || 0) + 1; });
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const chip = (key, label, n) => h("button", { class: "chip", type: "button", "aria-pressed": String(state.cat === key),
+    onclick: () => { state.cat = key; state.shown = PAGE; render(); } }, `${label} ${n}`);
+  const search = h("input", { type: "search", placeholder: "Search titles…", value: state.q, "aria-label": "Search notice titles",
+    oninput: e => { state.q = e.target.value; state.shown = PAGE; renderResults(); } });
+  const yearSel = h("select", { "aria-label": "Year", onchange: e => { state.year = e.target.value; state.shown = PAGE; render(); } },
+    h("option", { value: "all" }, "All years"), years.map(y => h("option", { value: y, selected: state.year === y }, y)));
+  const removedChk = h("label", { class: "chk" }, h("input", { type: "checkbox", checked: state.removed,
+    onchange: e => { state.removed = e.target.checked; state.shown = PAGE; render(); } }), `Include removed (${IDX.filter(r => r.listed === false).length})`);
+  return h("section", { class: "card", "aria-labelledby": "c-browse" },
+    h("h2", { id: "c-browse" }, "Browse announcements"),
+    h("p", { class: "sub" }, `${IDX.length.toLocaleString()} notices stored. Titles link to the original on Bursa.`),
+    h("div", { class: "toolbar" }, search, yearSel, removedChk),
+    h("div", { class: "chips", role: "group", "aria-label": "Category" },
+      chip("all", "All", total), Object.keys(CATS).filter(c => counts[c]).map(c => chip(c, CATS[c], counts[c]))),
+    h("div", { id: "results" }));
+}
+function renderResults() {
+  const host = $("#results"); if (!host) return;
+  const rows = filtered(), page = rows.slice(0, state.shown);
+  host.replaceChildren(
+    h("p", { class: "note", style: "margin:0 0 8px" }, `${rows.length.toLocaleString()} match${rows.length === 1 ? "" : "es"}`),
+    rows.length ? h("div", { class: "tablewrap" }, h("table", {},
+      h("thead", {}, h("tr", {}, ["Published", "Category", "Title"].map(x => h("th", {}, x)))),
+      h("tbody", {}, page.map(r => {
+        const u = safeUrl(r.url);
+        return h("tr", {},
+          h("td", { class: "nowrap" }, r.published_date ? fmtDate(r.published_date) : "–"),
+          h("td", {}, h("span", { class: "tag" }, CATS[r.category] || r.category || "–")),
+          h("td", {}, u ? h("a", { href: u, target: "_blank", rel: "noopener" }, r.title || r.id) : (r.title || r.id),
+            r.listed === false ? h("span", { class: "muted" }, "Removed from Bursa’s list" + (r.removal_check && r.removal_check.http_status ? ` · page returned HTTP ${r.removal_check.http_status}` : "")) : null,
+            r.version_count ? h("span", { class: "muted" }, `Edited ${r.version_count} time${r.version_count > 1 ? "s" : ""}; earlier text kept`) : null));
+      })))) : h("p", { class: "note" }, "No notices match."),
+    rows.length > page.length ? h("button", { class: "btn", type: "button", style: "margin-top:10px",
+      onclick: () => { state.shown += PAGE; renderResults(); } }, `Show ${Math.min(PAGE, rows.length - page.length)} more`) : null);
+}
+
+/* ---------- change log (loaded on demand) ---------- */
+function logCard() {
+  const body = h("div", { id: "logbody" });
+  const btn = h("button", { class: "btn", type: "button", onclick: async () => {
+    state.logOpen = !state.logOpen;
+    if (state.logOpen && !state.log) {
+      try { const t = await (await fetch(SRC + "changes.jsonl", { cache: "no-cache" })).text();
+        state.log = t.split("\n").filter(Boolean).map(l => JSON.parse(l)).filter(e => e.event_type !== "notice.created").reverse(); }
+      catch (_) { state.log = []; }
+    }
+    renderLog();
+  } }, state.logOpen ? "Hide change log" : "Show change log");
+  const card = h("section", { class: "card", "aria-labelledby": "c-log" },
+    h("h2", { id: "c-log" }, "Edits and removals"),
+    h("p", { class: "sub" }, "Notices that changed after publication or left Bursa’s list. New notices are not listed here."), btn, body);
+  queueMicrotask(renderLog);
+  return card;
+}
+function renderLog() {
+  const b = $("#logbody"); if (!b) return;
+  if (!state.logOpen) { b.replaceChildren(); return; }
+  if (!state.log) { b.replaceChildren(h("p", { class: "note" }, "Loading…")); return; }
+  const ev = state.log.slice(0, 25);
+  b.replaceChildren(ev.length ? h("div", { class: "tablewrap", style: "margin-top:10px" }, h("table", {},
+    h("thead", {}, h("tr", {}, ["Recorded", "Event", "Title"].map(x => h("th", {}, x)))),
+    h("tbody", {}, ev.map(e => { const u = safeUrl(e.url);
+      return h("tr", {}, h("td", { class: "nowrap" }, e.ts ? fmtDate(e.ts.slice(0, 10)) : "–"), h("td", {}, h("span", { class: "tag" }, (e.event_type || "").replace("notice.", ""))),
+        h("td", {}, u ? h("a", { href: u, target: "_blank", rel: "noopener" }, e.title || e.notice_id) : (e.title || e.notice_id))); })))
+  ) : h("p", { class: "note" }, "No edits or removals recorded yet."));
+}
+
+/* ---------- page ---------- */
+function render() {
+  const app = $("#app"), y = window.scrollY;
+  const blocked = HEALTH && HEALTH.blocked;
+  app.replaceChildren(
+    ...(blocked ? [h("div", { class: "notice", role: "status" }, "Bursa’s site is currently refusing the collector (bot protection), so new announcements are not being added. What you see is the data as of the last successful collection.")] : []),
+    docsCard(), browseCard(), logCard());
+  renderResults();
+  window.scrollTo(0, y);
+}
+function theme() {
+  const root = document.documentElement;
+  try { const v = localStorage.getItem("pn17-theme"); if (v) root.dataset.theme = v; } catch (_) {}
+  $("#theme").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("pn17-theme", root.dataset.theme); } catch (_) {}
+  });
+}
+async function main() {
+  theme();
+  try { [IDX, HEALTH] = await Promise.all([getJSON("index.json"), getJSON("health.json").catch(() => null)]); }
+  catch (e) {
+    $("#fresh").textContent = "Data unavailable";
+    $("#app").replaceChildren(docsCard(), h("div", { class: "err" }, "Couldn’t load the notice data from GitHub right now. Try again shortly, or open the data files listed above directly."));
+    return;
+  }
+  const ts = HEALTH && HEALTH.last_success_at;
+  const hrs = ts ? (Date.now() - Date.parse(ts)) / 3600000 : null;
+  $("#fresh").textContent = ts ? `Last collected ${ago(ts)}` : "Collection time unknown";
+  if (HEALTH && HEALTH.blocked || (hrs != null && hrs > 36)) $("#fresh").classList.add("warn");
+  if (ts) $("#fresh").title = `Last successful collection: ${ts}`;
+  render();
+}
+main();
+</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
