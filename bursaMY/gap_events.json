@@ -2,6 +2,139 @@
   "_note": "Dated events sourced from public news/company filings to resolve gaps between Bursa list snapshots. NOT official Bursa list data. Applied only to events the snapshots could only date as a range.",
   "events": [
     {
+      "company": "Lambo Group Berhad",
+      "kind": "entered",
+      "date": "2023-01-31",
+      "how": "Classified GN3 (announced 31 Jan 2023, confirmed by Bursa 2 Feb)",
+      "source": "https://www.thestar.com.my/business/business-news/2023/02/03/lambo-group-admitted-into-gn3-category"
+    },
+    {
+      "company": "China Automobile Parts Holdings Limited",
+      "kind": "exited",
+      "date": "2023-02-09",
+      "how": "Delisted, not an upliftment: regularisation plan never submitted",
+      "source": "https://fmtv5.freemalaysiatoday.com/category/business/2023/02/06/end-of-the-road-for-china-automobile-parts"
+    },
+    {
+      "company": "Pharmaniaga Berhad",
+      "kind": "entered",
+      "date": "2023-02-27",
+      "how": "Classified PN17 after a vaccine-stock provision wiped out equity",
+      "source": "https://www.thestar.com.my/business/business-news/2023/02/27/pharmaniaga-is-now-a-pn17-company"
+    },
+    {
+      "company": "Bintai Kinden Corporation Berhad",
+      "kind": "entered",
+      "date": "2023-03-30",
+      "how": "Classified PN17 after a subsidiary defaulted on RM109m of financing (reports give 28-30 Mar 2023)",
+      "source": "https://www.businesstoday.com.my/2023/03/30/bursa-places-bintai-kinden-under-pn17/"
+    },
+    {
+      "company": "Scomi Group Berhad",
+      "kind": "exited",
+      "date": "2023-03-31",
+      "how": "Delisted, not an upliftment: Bursa refused further extension",
+      "source": "https://www.freemalaysiatoday.com/category/highlight/2023/03/28/bursa-securities-to-delist-scomi-on-march-31"
+    },
+    {
+      "company": "Reach Energy Berhad",
+      "kind": "entered",
+      "date": "2023-04-03",
+      "how": "Classified PN17 (first announcement 3 Apr 2023; equity below half of share capital)",
+      "source": "https://www.thestar.com.my/business/business-news/2023/04/05/reach-energy-classified-as-pn17-company"
+    },
+    {
+      "company": "Zelan Berhad",
+      "kind": "entered",
+      "date": "2023-04-30",
+      "how": "Classified PN17 after auditor's disclaimer of opinion, announced 30 Apr 2023",
+      "source": "https://www.thestar.com.my/business/business-news/2023/05/02/zelan-falls-under-pn17"
+    },
+    {
+      "company": "Propel Global Berhad",
+      "kind": "exited",
+      "date": "2023-05-31",
+      "how": "PN17 upliftment effective 31 May 2023",
+      "source": "https://www.thestar.com.my/business/business-news/2023/05/31/propel-global-exits-pn17-status"
+    },
+    {
+      "company": "Seacera Group Berhad",
+      "kind": "exited",
+      "date": "2023-08-17",
+      "how": "PN17 upliftment effective 9.00am, 17 Aug 2023 (waiver from submitting a regularisation plan)",
+      "source": "https://www.thestar.com.my/business/business-news/2023/08/16/seacera-uplifted-from-pn17-status"
+    },
+    {
+      "company": "Jerasia Capital Berhad",
+      "kind": "exited",
+      "date": "2023-08-24",
+      "how": "Delisted, not an upliftment: could not file an outstanding quarterly report",
+      "source": "https://www.businesstoday.com.my/2023/08/21/jerasia-shares-to-be-delisted-from-bursa-effective-24-august/"
+    },
+    {
+      "company": "Top Builders Capital Berhad",
+      "kind": "exited",
+      "date": "2023-09-04",
+      "how": "Delisted, not an upliftment: further extension to file a regularisation plan refused",
+      "source": "https://edgeprop.my/content/1907035/top-builders-delist-sept-4-after-request-another-extension-submit-regularisation-plan-dismissed"
+    },
+    {
+      "company": "Comintel Corporation Berhad",
+      "kind": "exited",
+      "date": "2023-09-05",
+      "how": "PN17 upliftment effective 9.00am, 5 Sep 2023",
+      "source": "https://www.businesstoday.com.my/2023/09/04/comintel-corporation-out-of-pn17-list/"
+    },
+    {
+      "company": "Waja Konsortium Berhad",
+      "kind": "entered",
+      "date": "2023-10-10",
+      "how": "Classified GN3 after a loss exceeded shareholders' equity (disclosed 10 Oct 2023)",
+      "source": "https://www.thestar.com.my/business/2023/10/10/waja-konsortium-falls-under-gn3-status"
+    },
+    {
+      "company": "TXCD Berhad",
+      "kind": "entered",
+      "date": "2023-10-31",
+      "how": "Classified PN17 on issue of the annual report with a disclaimer of opinion (reports give 31 Oct-1 Nov 2023)",
+      "source": "https://www.thestar.com.my/business/business-news/2023/11/01/ageson-falls-under-pn17"
+    },
+    {
+      "company": "Airasia X Berhad",
+      "kind": "exited",
+      "date": "2023-11-22",
+      "how": "PN17 upliftment effective 22 Nov 2023 (announced 21 Nov) after Bursa accepted its appeal",
+      "source": "https://newsroom.airasia.com/news/airasia-x-third-quarter-2023-financial-results-and-pn17-upliftment"
+    },
+    {
+      "company": "Meridian Berhad",
+      "kind": "entered",
+      "date": "2024-04-08",
+      "how": "Classified PN17 after auditor's disclaimer of opinion",
+      "source": "https://www.thestar.com.my/business/business-news/2024/04/09/meridian-falls-under-pn17"
+    },
+    {
+      "company": "Epicon Berhad",
+      "kind": "exited",
+      "date": "2024-05-03",
+      "how": "PN17 upliftment effective 9.00am, 3 May 2024",
+      "source": "https://www.thestar.com.my/business/business-news/2024/05/03/epicon-exits-pn17-category"
+    },
+    {
+      "company": "Annum Berhad",
+      "kind": "entered",
+      "date": "2024-05-08",
+      "how": "Classified PN17 on issue of the annual report with a disclaimer of opinion",
+      "source": "https://www.nst.com.my/amp/business/corporate/2024/05/1048019/annum-slips-pn17-status"
+    },
+    {
+      "company": "Serba Dinamik Holdings Berhad",
+      "kind": "exited",
+      "date": "2024-06-04",
+      "how": "Delisted, not an upliftment: Bursa's final decision was issued 4 Jun 2024 and the delisting took effect 5 Jun 2024 (the list dated 4 Jun already omits it)",
+      "source": "https://www.thestar.com.my/business/business-news/2024/05/30/serba-dinamik-to-be-delisted-from-bursa-malaysia-june-5"
+    },
+    {
       "company": "Bintai Kinden Corporation Berhad",
       "kind": "exited",
       "date": "2026-02-27",
