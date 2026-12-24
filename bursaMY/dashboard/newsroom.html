@@ -232,7 +232,7 @@ function render() {
   const blocked = HEALTH && HEALTH.blocked;
   app.replaceChildren(
     ...(blocked ? [h("div", { class: "notice", role: "status" }, "Bursa’s site is currently refusing the collector (bot protection), so new announcements are not being added. What you see is the data as of the last successful collection.")] : []),
-    docsCard(), browseCard(), logCard());
+    browseCard(), logCard(), docsCard());
   renderResults();
   window.scrollTo(0, y);
 }
@@ -250,7 +250,7 @@ async function main() {
   try { [IDX, HEALTH] = await Promise.all([getJSON("index.json"), getJSON("health.json").catch(() => null)]); }
   catch (e) {
     $("#fresh").textContent = "Data unavailable";
-    $("#app").replaceChildren(docsCard(), h("div", { class: "err" }, "Couldn’t load the notice data from GitHub right now. Try again shortly, or open the data files listed above directly."));
+    $("#app").replaceChildren(h("div", { class: "err" }, "Couldn’t load the notice data from GitHub right now. Try again shortly, or open the data files listed below directly."), docsCard());
     return;
   }
   const ts = HEALTH && HEALTH.last_success_at;
