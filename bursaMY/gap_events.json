@@ -2,6 +2,20 @@
   "_note": "Dated events sourced from public news/company filings to resolve gaps between Bursa list snapshots. NOT official Bursa list data. Applied only to events the snapshots could only date as a range.",
   "events": [
     {
+      "company": "Epicon Berhad",
+      "kind": "entered",
+      "date": "2020-04-14",
+      "how": "Classified PN17 as Konsortium Transnasional after a going-concern warning in its FY2018 accounts (reported mid-April 2020; the day is approximate, +/- 2 days)",
+      "source": "https://theedgemalaysia.com/article/konsortium-transnasional-classified-pn17-company"
+    },
+    {
+      "company": "Lotus KFM Berhad",
+      "kind": "exited",
+      "date": "2020-07-08",
+      "how": "PN17 upliftment effective 9am, 8 Jul 2020 (early upliftment after completing its regularisation plan)",
+      "source": "https://theedgemalaysia.com/article/lotus-kfms-pn17-status-be-uplifted-tomorrow"
+    },
+    {
       "company": "Berjaya Media Berhad",
       "kind": "exited",
       "date": "2020-07-17",
@@ -79,6 +93,13 @@
       "source": "https://www.thestar.com.my/business/business-news/2022/01/07/serba-dinamik-auditor-declines-expressing-opinion"
     },
     {
+      "company": "Capital A Berhad",
+      "kind": "entered",
+      "date": "2022-01-13",
+      "how": "Classified PN17 as AirAsia Group after Bursa dismissed its appeal to extend the relief period (relief ended 7 Jan 2022)",
+      "source": "https://theedgemalaysia.com/article/airasia-classified-pn17-company-after-bursa-dismisses-its-appeal"
+    },
+    {
       "company": "Top Builders Capital Berhad",
       "kind": "entered",
       "date": "2022-01-28",
@@ -98,6 +119,13 @@
       "date": "2022-02-28",
       "how": "Classified PN17: equity below 50% of share capital",
       "source": "https://www.theedgemarkets.com/article/ea-technique-joins-pn17-list-after-shareholders-equity-dips-below-rm40m-and-50-share-capital"
+    },
+    {
+      "company": "Ireka Corporation Berhad",
+      "kind": "entered",
+      "date": "2022-03-01",
+      "how": "Classified PN17 after Bursa refused to extend the relief period, which ended 26 Feb 2022 (reported 1 Mar 2022; +/- 1 day)",
+      "source": "https://www.thestar.com.my/business/business-news/2022/03/01/ireka-the-latest-addition-to-pn17-list"
     },
     {
       "company": "Sumatec Resources Berhad",
@@ -224,6 +252,13 @@
       "date": "2023-04-03",
       "how": "Classified PN17 (first announcement 3 Apr 2023; equity below half of share capital)",
       "source": "https://www.thestar.com.my/business/business-news/2023/04/05/reach-energy-classified-as-pn17-company"
+    },
+    {
+      "company": "Dolomite Corporation Berhad",
+      "kind": "exited",
+      "date": "2023-04-28",
+      "how": "Delisted, not an upliftment: wound up by the High Court on 4 Oct 2022; removed from the Official List 28 Apr 2023",
+      "source": "https://theedgemalaysia.com/node/664577"
     },
     {
       "company": "Zelan Berhad",
