@@ -52,9 +52,27 @@ class Reconstruct(unittest.TestCase):
         out, notes = self.run_it([exited("zzz", "2026-02-27"), exited("b", "2026-03-01"), exited("c", "2026-03-02")])
         self.assertEqual((len(out), notes), (2, []))
 
-    def test_entries_are_not_reconstructed(self):
-        ev = [{"company": "e", "kind": "entered", "date": "2026-01-05", "how": "t", "source": "x"}]
-        out, notes = self.run_it(ev, b=snap(date(2026, 4, 2), "a", "b", "c", "d", "e"))
+    def test_entries_are_applied_and_carry_no_stage(self):
+        ev = [{"company": "e", "kind": "entered", "date": "2026-01-05", "how": "t", "source": "x"},
+              exited("b", "2026-02-27"), exited("c", "2026-03-10")]
+        out, notes = self.run_it(ev, b=snap(date(2026, 4, 2), "a", "d", "e"))
+        self.assertEqual([sorted(s["members"]) for s in out[1:4]], [["a", "b", "c", "d", "e"], ["a", "c", "d", "e"], ["a", "d", "e"]])
+        self.assertEqual(out[1]["members"]["e"]["stage"], None)
+        self.assertEqual(notes, [(date(2025, 11, 3), date(2026, 4, 2), 3)])
+
+    def test_entry_of_a_company_missing_from_the_later_list_is_refused(self):
+        ev = [{"company": "z", "kind": "entered", "date": "2026-01-05", "how": "t", "source": "x"},
+              exited("b", "2026-02-27"), exited("c", "2026-03-10")]
+        out, notes = self.run_it(ev)
+        self.assertEqual((len(out), notes), (2, []))
+
+    def test_a_change_dated_on_the_later_list_needs_no_point_of_its_own(self):
+        out, notes = self.run_it([exited("b", "2026-02-27"), exited("c", "2026-04-02")])
+        self.assertEqual([s["date"].isoformat() for s in out], ["2025-11-03", "2026-02-27", "2026-04-02"])
+        self.assertEqual(notes, [(date(2025, 11, 3), date(2026, 4, 2), 1)])
+
+    def test_a_change_on_the_later_list_date_that_does_not_fit_cannot_hide_a_mismatch(self):
+        out, notes = self.run_it([exited("b", "2026-02-27"), exited("zzz", "2026-04-02")])  # c still unexplained
         self.assertEqual((len(out), notes), (2, []))
 
     def test_events_outside_the_gap_are_ignored(self):
@@ -83,7 +101,7 @@ class RealData(unittest.TestCase):
         self.assertEqual([k for k, v in pts.items() if v.get("reconstructed")], ["2026-02-27", "2026-03-10", "2026-03-17"])
 
     def test_reconstructed_points_are_not_counted_as_published_lists(self):
-        self.assertEqual(self.d["n_reconstructed"], 3)
+        self.assertEqual(self.d["n_reconstructed"], sum(1 for s in self.d["snapshots"] if s["source"] == "reconstructed"))
         self.assertEqual(self.d["n_snapshots"], sum(1 for s in self.d["snapshots"] if s["source"] != "reconstructed"))
 
     def test_exits_are_dated_and_sourced(self):

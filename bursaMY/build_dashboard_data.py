@@ -208,28 +208,38 @@ def build_aliases(snaps):
 
 
 def add_reconstructed(snaps, gap_events, key_of):
-    """Insert snapshots inside gaps longer than GAP_DAYS by applying the dated, sourced exits in
-    gap_events.json to the earlier list. This is done only when those exits turn the earlier
-    official list into the later one *exactly*; otherwise the gap is left as it was, so a missing or
-    wrong event can never invent a company list. Inserted snapshots have src "reconstructed", no
-    Bursa summary row, and carry over the earlier list's last known stage / trading status.
+    """Insert snapshots inside gaps longer than GAP_DAYS by applying the dated, sourced entries and
+    exits in gap_events.json to the earlier list. This is done only when those changes turn the
+    earlier official list into the later one *exactly*; otherwise the gap is left as it was, so a
+    missing or wrong event can never invent a company list. Inserted snapshots have src
+    "reconstructed" and no Bursa summary row. An exit keeps the stage / trading status last known
+    for that company; an entry carries no stage (it is not known for that date).
+
+    A change dated on the later list's own date is applied when it fits, but needs no point of its
+    own, since that list already shows it. Companies that joined and left inside one gap are not
+    visible in either list, so a reconstructed count is a lower bound for those years.
 
     Returns (snapshots, [(gap_start, gap_end, n_inserted)])."""
     out, notes = list(snaps[:1]), []
     for a, b in zip(snaps, snaps[1:]):
         if (b["date"] - a["date"]).days > GAP_DAYS:
             lo, hi = a["date"].isoformat(), b["date"].isoformat()
-            evs = sorted((g for g in gap_events if lo < g["date"] < hi), key=lambda g: g["date"])
+            evs = sorted((g for g in gap_events if lo < g["date"] <= hi), key=lambda g: g["date"])
             members, steps, ok = dict(a["members"]), [], bool(evs)
             for i, g in enumerate(evs):
                 k = key_of(g["company"])
-                if g["kind"] != "exited" or k not in members:
+                if g["kind"] == "exited" and k in members:
+                    del members[k]
+                elif g["kind"] == "entered" and k not in members and k in b["members"]:
+                    members[k] = {**b["members"][k], "stage": None, "stage_label": None, "trading": None}
+                elif g["date"] == hi:
+                    continue  # already shown by the later list; the final check below still has to pass
+                else:
                     ok = False
                     break
-                del members[k]
-                if i + 1 == len(evs) or evs[i + 1]["date"] != g["date"]:
+                if g["date"] < hi and (i + 1 == len(evs) or evs[i + 1]["date"] != g["date"]):
                     steps.append((g["date"], dict(members)))
-            if ok and set(members) == set(b["members"]):
+            if ok and steps and set(members) == set(b["members"]):
                 out += [{"date": date.fromisoformat(d), "members": m, "src": "reconstructed", "summary": None}
                         for d, m in steps]
                 notes.append((a["date"], b["date"], len(steps)))
@@ -322,7 +332,7 @@ def main():
             g = known.get((e["company"], e["kind"]))
             if g and e["approx"] and e["from"] < g["date"] <= e["date"]:
                 e.update(date=g["date"], approx=False, sourced=True, note=g["how"], source=g["source"])
-            elif g and e["date"] == g["date"] and e["date"] in recon_dates:  # dated by a reconstructed snapshot
+            elif g and e["date"] == g["date"]:  # dated by a reconstructed snapshot, or by a list that shows the same day
                 e.update(sourced=True, note=g["how"], source=g["source"])
     events_json.sort(key=lambda e: (e["date"], e["company"]), reverse=True)
 
@@ -441,7 +451,7 @@ def main():
     # biggest data gap
     gaps = [(b["date"] - a["date"]).days for a, b in zip(official, official[1:])]
     recon_by_gap = {(x, y): n for x, y, n in recon_gaps}
-    recent_gaps = [(i, g) for i, g in enumerate(gaps) if g > 120 and official[i]["date"].year >= 2025]
+    recent_gaps = [(i, g) for i, g in enumerate(gaps) if g > 120]
     for i, g in recent_gaps:
         start, end = official[i]["date"], official[i + 1]["date"]
         n = recon_by_gap.get((start, end))
