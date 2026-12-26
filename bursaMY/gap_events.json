@@ -2,6 +2,188 @@
   "_note": "Dated events sourced from public news/company filings to resolve gaps between Bursa list snapshots. NOT official Bursa list data. Applied only to events the snapshots could only date as a range.",
   "events": [
     {
+      "company": "Berjaya Media Berhad",
+      "kind": "exited",
+      "date": "2020-07-17",
+      "how": "Delisted, not an upliftment: appeal for more time refused",
+      "source": "https://www.malaymail.com/news/money/2020/07/14/bursa-malaysia-securities-to-de-list-berjaya-media-on-july-17/1884523"
+    },
+    {
+      "company": "London Biscuits Berhad",
+      "kind": "exited",
+      "date": "2020-12-01",
+      "how": "Delisted, not an upliftment: company in liquidation",
+      "source": "https://www.klsescreener.com/v2/announcements/view/3268915"
+    },
+    {
+      "company": "APFT Berhad",
+      "kind": "exited",
+      "date": "2021-01-13",
+      "how": "Delisted, not an upliftment: appeal for more time refused",
+      "source": "https://www.theedgemarkets.com/article/apft-fails-win-more-time-submit-regularisation-plan-be-delisted-jan-13"
+    },
+    {
+      "company": "Wintoni Group Berhad",
+      "kind": "exited",
+      "date": "2021-03-16",
+      "how": "Delisted, not an upliftment: could not appoint a replacement sponsor (Bursa filing 12 Mar 2021)",
+      "source": "https://www.klsescreener.com/v2/announcements/view/3323263"
+    },
+    {
+      "company": "Kinsteel Bhd",
+      "kind": "exited",
+      "date": "2021-03-16",
+      "how": "Delisted, not an upliftment: regularisation plan rejected",
+      "source": "https://www.malaymail.com/news/money/2021/03/11/kinsteel-bhds-securities-to-be-removed-from-official-list-of-bursa-securiti/1957037"
+    },
+    {
+      "company": "MAA Group Berhad",
+      "kind": "exited",
+      "date": "2021-03-26",
+      "how": "PN17 upliftment effective 9am, 26 Mar 2021 (waiver granted)",
+      "source": "https://www.thestar.com.my/business/business-news/2021/03/26/maa-group-uplifted-from-pn17-status"
+    },
+    {
+      "company": "EKA Noodles Berhad",
+      "kind": "exited",
+      "date": "2021-07-14",
+      "how": "Delisted, not an upliftment: further extension refused",
+      "source": "https://www.theedgemarkets.com/article/eka-noodles-be-delisted-july-14"
+    },
+    {
+      "company": "Dolomite Corporation Berhad",
+      "kind": "entered",
+      "date": "2021-09-27",
+      "how": "Classified PN17: unable to pay debts",
+      "source": "https://www.thestar.com.my/business/business-news/2021/09/27/dolomite-corp-classified-as-pn17-unable-to-pay-debts"
+    },
+    {
+      "company": "Airasia X Berhad",
+      "kind": "entered",
+      "date": "2021-10-29",
+      "how": "Classified PN17 after auditor's disclaimer of opinion (company announcement 29 Oct 2021)",
+      "source": "https://www.malaymail.com/news/money/2021/11/01/airasia-x-triggers-new-admission-into-pn17-of-bursa-malaysia-main-market-li/2017641"
+    },
+    {
+      "company": "Khee San Berhad",
+      "kind": "entered",
+      "date": "2021-11-18",
+      "how": "Classified PN17 after a subsidiary was placed under judicial management",
+      "source": "https://www.thestar.com.my/business/business-news/2021/11/19/khee-san-triggers-new-admission-into-pn17"
+    },
+    {
+      "company": "Serba Dinamik Holdings Berhad",
+      "kind": "entered",
+      "date": "2022-01-06",
+      "how": "Classified PN17 after auditor's disclaimer of opinion",
+      "source": "https://www.thestar.com.my/business/business-news/2022/01/07/serba-dinamik-auditor-declines-expressing-opinion"
+    },
+    {
+      "company": "Top Builders Capital Berhad",
+      "kind": "entered",
+      "date": "2022-01-28",
+      "how": "Classified PN17 after Bursa refused to extend the relief period (reported 28 Jan 2022)",
+      "source": "https://www.thestar.com.my/business/business-news/2022/01/28/top-builders-triggers-pn17-criteria"
+    },
+    {
+      "company": "Jerasia Capital Berhad",
+      "kind": "entered",
+      "date": "2022-01-31",
+      "how": "Classified PN17: equity at or below 25% of share capital",
+      "source": "https://www.thestar.com.my/business/business-news/2022/01/31/jerasia-capital-the-latest-addition-to-pn17-list"
+    },
+    {
+      "company": "E.A. Technique Berhad",
+      "kind": "entered",
+      "date": "2022-02-28",
+      "how": "Classified PN17: equity below 50% of share capital",
+      "source": "https://www.theedgemarkets.com/article/ea-technique-joins-pn17-list-after-shareholders-equity-dips-below-rm40m-and-50-share-capital"
+    },
+    {
+      "company": "Sumatec Resources Berhad",
+      "kind": "exited",
+      "date": "2022-03-24",
+      "how": "Delisted, not an upliftment (suspended since a 2019 winding-up petition)",
+      "source": "https://theedgemalaysia.com/article/sumatec-be-delisted-bursa-malaysias-main-market-thursday"
+    },
+    {
+      "company": "Nationwide Corporation Berhad",
+      "kind": "exited",
+      "date": "2022-03-31",
+      "how": "Delisted, not an upliftment: Bursa's notice is dated 31 Mar 2022 and the securities left the Official List on 5 Apr 2022; the 1 Apr list already omits it. Matched to Nationwide Express Holdings Berhad (NATWIDE)",
+      "source": "https://www.bernama.com/en/news.php?id=2067860"
+    },
+    {
+      "company": "Vantris Energy Berhad",
+      "kind": "entered",
+      "date": "2022-05-31",
+      "how": "Classified PN17 (as Sapura Energy; equity below 50% of share capital)",
+      "source": "https://www.thestar.com.my/business/business-news/2022/06/01/sapura-energy-triggers-new-admission-into-pn17"
+    },
+    {
+      "company": "Brahim’s Holdings Berhad",
+      "kind": "exited",
+      "date": "2022-06-03",
+      "how": "Delisted, not an upliftment: Bursa refused more time to file a regularisation plan",
+      "source": "https://www.thestar.com.my/business/business-news/2022/06/01/brahims-to-be-delisted"
+    },
+    {
+      "company": "IDimension Consolidated Berhad",
+      "kind": "exited",
+      "date": "2022-07-01",
+      "how": "GN3 upliftment effective 1 Jul 2022 after completing its regularisation plan (which also replaced its listing with EVD Berhad)",
+      "source": "https://www.thestar.com.my/business/business-news/2022/06/30/idimension-exits-gn3-status-after-regularisation-completes"
+    },
+    {
+      "company": "Ivory Properties Group Berhad",
+      "kind": "entered",
+      "date": "2022-08-01",
+      "how": "Classified PN17 after auditor's going-concern concerns, announced 1 Aug 2022",
+      "source": "https://www.www2.durianproperty.com.my/blog/news/2376/Ivory-Properties-a-PN17-company-intends-to-submit-a-regularisation-plan-by-July-2023"
+    },
+    {
+      "company": "TH Heavy Engineering Berhad",
+      "kind": "exited",
+      "date": "2022-09-05",
+      "how": "Delisted, not an upliftment: eight extensions given, no regularisation plan; removed from the Official List 5 Sep 2022",
+      "source": "https://www.freemalaysiatoday.com/category/highlight/2023/09/13/end-of-the-road-for-th-heavy-engineering-opts-for-voluntary-winding-up"
+    },
+    {
+      "company": "Sarawak Cable Berhad",
+      "kind": "entered",
+      "date": "2022-09-30",
+      "how": "Classified PN17 after auditor's disclaimer of opinion (company filing 30 Sep 2022; reported 3 Oct)",
+      "source": "https://www.thestar.com.my/business/business-news/2022/10/03/scb-admitted-into-pn17-company"
+    },
+    {
+      "company": "Malaysia Pacific Corporation Berhad",
+      "kind": "exited",
+      "date": "2022-10-04",
+      "how": "Delisted, not an upliftment: appeal for more time refused (Bursa notice 29 Sep 2022)",
+      "source": "https://www.klsescreener.com/v2/announcements/view/3616341"
+    },
+    {
+      "company": "Alam Maritim Resources Berhad",
+      "kind": "entered",
+      "date": "2022-11-01",
+      "how": "Classified PN17 after auditor's disclaimer of opinion (announced 31 Oct 2022)",
+      "source": "https://www.thestar.com.my/business/business-news/2022/11/01/alam-maritim-knm-trigger-pn17-criteria"
+    },
+    {
+      "company": "KNM Group Berhad",
+      "kind": "entered",
+      "date": "2022-11-01",
+      "how": "Classified PN17 (announced 31 Oct 2022)",
+      "source": "https://www.thestar.com.my/business/business-news/2022/11/01/alam-maritim-knm-trigger-pn17-criteria"
+    },
+    {
+      "company": "G Neptune Berhad",
+      "kind": "exited",
+      "date": "2022-11-09",
+      "how": "GN3 upliftment effective 9 Nov 2022 after completing its regularisation plan (renamed Southern Score Builders); one report",
+      "source": "https://theedgemalaysia.com/article/southern-score-exit-gn3-status-following-completion-regularisation-plan"
+    },
+    {
       "company": "Lambo Group Berhad",
       "kind": "entered",
       "date": "2023-01-31",
