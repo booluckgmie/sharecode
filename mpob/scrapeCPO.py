@@ -11,6 +11,9 @@ def scrape_today(year):
     soup = BeautifulSoup(response.content, "html.parser")
 
     table = soup.find("tbody")
+    if table is None:
+        raise SystemExit(f"MPOB page had no price table (HTTP {response.status_code}, "
+                         f"{len(response.content)} bytes) - site down or layout changed")
     rows = table.find_all("tr")
 
     months = []
@@ -65,7 +68,9 @@ def update_csv():
     csv_file = "cpo_daily_prices.csv"
 
     if os.path.exists(csv_file):
-        df_existing = pd.read_csv(csv_file, parse_dates=["date"])
+        # object dtype: the price column mixes numbers with PH/NT, and pandas 3 would
+        # otherwise read it as strict strings and refuse the float prices
+        df_existing = pd.read_csv(csv_file, parse_dates=["date"], dtype={"price": object})
     else:
         df_existing = pd.DataFrame(columns=["date", "price"])
 
