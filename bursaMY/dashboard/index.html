@@ -10,7 +10,7 @@
     color-scheme: light;
     --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
     --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,0.10); --wash:#f0efec;
-    --s1:#2a78d6; --s2:#eb6834; --seq:#2a78d6;
+    --s1:#2a78d6; --s2:#8a93a3; --seq:#2a78d6; --alert:#eb6834; --alert-ink:#b4470d;
     --font: system-ui,-apple-system,"Segoe UI",sans-serif;
     /* type scale: four sizes only */
     --t-xs:12px; --t-sm:14px; --t-md:20px; --t-xl:56px;
@@ -18,25 +18,25 @@
     --u:8px;
     /* glass + ambient light */
     --glass:rgba(255,255,255,0.62); --glass-edge:rgba(255,255,255,0.7); --glass-shadow:0 8px 32px rgba(31,45,80,0.08);
-    --glow-a:rgba(42,120,214,0.20); --glow-b:rgba(235,104,52,0.12);
+    --glow-a:rgba(42,120,214,0.20); --glow-b:rgba(42,120,214,0.08);
   }
   @media (prefers-color-scheme: dark) {
     :root:where(:not([data-theme="light"])) {
       color-scheme: dark;
       --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
       --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10); --wash:#232322;
-      --s1:#3987e5; --s2:#d95926; --seq:#3987e5;
+      --s1:#3987e5; --s2:#7d8696; --seq:#3987e5; --alert:#ff8a50; --alert-ink:#ff9a68;
       --glass:rgba(32,32,31,0.55); --glass-edge:rgba(255,255,255,0.12); --glass-shadow:0 8px 32px rgba(0,0,0,0.35);
-      --glow-a:rgba(57,135,229,0.30); --glow-b:rgba(217,89,38,0.16);
+      --glow-a:rgba(57,135,229,0.30); --glow-b:rgba(57,135,229,0.10);
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
     --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
     --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10); --wash:#232322;
-    --s1:#3987e5; --s2:#d95926; --seq:#3987e5;
+    --s1:#3987e5; --s2:#7d8696; --seq:#3987e5; --alert:#ff8a50; --alert-ink:#ff9a68;
     --glass:rgba(32,32,31,0.55); --glass-edge:rgba(255,255,255,0.12); --glass-shadow:0 8px 32px rgba(0,0,0,0.35);
-      --glow-a:rgba(57,135,229,0.30); --glow-b:rgba(217,89,38,0.16);
+      --glow-a:rgba(57,135,229,0.30); --glow-b:rgba(57,135,229,0.10);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -72,29 +72,62 @@
   .span-6 { grid-column:span 6; } .span-5 { grid-column:span 5; } .span-4 { grid-column:span 4; }
   @media (max-width: 860px) { .grid > * { grid-column:span 12 !important; } }
 
-  /* KPI row */
+  /* KPI row (site analytics) */
   .kpis { display:grid; gap:16px; grid-template-columns:repeat(3,1fr); margin-bottom:16px; }
-  .kpis .hero { grid-column:1 / -1; }
-  @media (max-width: 640px) { .kpis { grid-template-columns:1fr 1fr; } .kpis .hero { grid-column:1 / -1; } .kpis > .tile:last-child { grid-column:1 / -1; } }
+  @media (max-width: 640px) { .kpis { grid-template-columns:1fr; } }
   .tile { display:flex; flex-direction:column; gap:8px; }
   .tile .label { color:var(--ink-2); font-size:var(--t-sm); }
   .tile .value { font-size:var(--t-md); font-weight:600; letter-spacing:-0.01em; line-height:1.2; }
-  .tile.hero { padding:32px 24px; }
-  @media (min-width: 640px) { .tile.hero { padding:48px 32px; } }
-  @media (min-width: 640px) {
-    .tile.hero { display:grid; grid-template-columns:1fr auto; column-gap:32px; align-content:end; }
-    .tile.hero > * { grid-column:1; }
-    .tile.hero > svg { grid-column:2; grid-row:1 / span 3; align-self:end; margin:0; }
-  }
-  .tile.hero .value { font-size:var(--t-xl); font-weight:700; letter-spacing:-0.03em; line-height:1; }
   .tile .delta { color:var(--ink-2); font-size:var(--t-sm); }
   .tile svg { margin-top:8px; display:block; max-width:100%; }
+
+  /* Rule 1: one hero. Rule 2: show it - the number sits on a see-through tank, not a chart. */
+  .hero { display:grid; gap:24px; grid-template-columns:minmax(0,1fr); padding:32px 24px; }
+  .hero .label { color:var(--ink-2); }
+  .hero .value { font-size:var(--t-xl); font-weight:700; letter-spacing:-0.03em; line-height:1; margin:8px 0; }
+  .hero .delta { color:var(--ink-2); }
+  .tank { display:grid; gap:8px; }
+  .track { display:flex; height:24px; border-radius:999px; overflow:hidden; background:var(--glass); border:1px solid var(--glass-edge);
+           box-shadow:inset 0 2px 8px rgba(0,0,0,0.10); position:relative; }
+  .seg-pn17, .seg-gn3 { flex:0 0 var(--w); }
+  .seg-pn17 { background:var(--s1); }
+  .seg-gn3 { background:color-mix(in srgb, var(--s1) 45%, transparent); }
+  .tank-legend { display:flex; flex-wrap:wrap; gap:8px 16px; color:var(--ink-2); }
+  .tank-legend b { color:var(--ink); }
+  .tank-legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:baseline; }
+  .tank-note { color:var(--muted); font-size:var(--t-xs); }
+  /* Rule 5: don't shrink it - on a phone the tank stands up beside the number instead of getting thinner */
+  @media (max-width: 639px) {
+    .hero { grid-template-columns:minmax(0,1fr) auto; align-items:stretch; column-gap:24px; }
+    .hero .text { grid-column:1; } .hero .tank { grid-column:2; grid-row:1 / span 2; grid-template-columns:auto; justify-items:center; align-content:stretch; }
+    .track { flex-direction:column-reverse; width:48px; height:100%; min-height:200px; border-radius:24px; }
+    .tank .tank-legend, .tank .tank-note { display:none; }
+    .hero .under { grid-column:1 / -1; }
+  }
+  @media (min-width: 640px) { .hero { padding:48px 32px; } }
+
+  /* Rule 3: group it - the list now on the left, how it changed on the right */
+  .groups { display:grid; gap:32px; grid-template-columns:minmax(0,1fr); margin-bottom:16px; }
+  .group { display:grid; gap:16px; grid-template-columns:minmax(0,1fr); align-content:start; min-width:0; }
+  .group > * { min-width:0; margin:0; }
+  .group-head h2 { font-size:var(--t-md); margin:0; font-weight:600; }
+  .group-head p { margin:0; color:var(--ink-2); }
+  @media (min-width: 640px) and (max-width: 1023px) {   /* tablet: two columns inside each group */
+    .group { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .group > * { grid-column:1 / -1; }
+    .group > .half { grid-column:span 1; }
+  }
+  @media (min-width: 1024px) { .groups { grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:32px; align-items:start; } }
+
+  /* Rule 4: one colour. Orange is reserved for the one thing that needs you: stale data. */
+  .pill.alert { border-color:var(--alert); color:var(--alert-ink); }
+  .pill.alert::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--alert); margin-right:8px; }
   .insights { margin:0; padding:0; list-style:none; display:grid; gap:8px; }
   .insights li { padding-left:24px; position:relative; color:var(--ink); }
   .insights li::before { content:""; position:absolute; left:0; top:8px; width:8px; height:8px; border-radius:50%; background:var(--s1); }
 
   /* filters */
-  .filters { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; margin:24px 0 16px; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; margin:0; }
   .filters .grp { display:flex; align-items:center; gap:8px; color:var(--ink-2); font-size:var(--t-sm); }
   .seg { display:inline-flex; border:1px solid var(--glass-edge); border-radius:8px; overflow:hidden; background:var(--glass); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); }
   .seg button { border:0; background:transparent; padding:8px 16px; cursor:pointer; color:var(--ink-2); }
@@ -249,19 +282,28 @@ function deltaText(now, then, label) {
   const d = now - then;
   return `${d === 0 ? "▬ no change" : (d > 0 ? "▲ +" : "▼ −") + Math.abs(d)} ${label}`;
 }
-function kpis() {
-  const c = D.kpi.current, y = D.kpi.year_ago, S = D.series.slice(-12);
+function hero() {
+  const c = D.kpi.current, y = D.kpi.year_ago;
   const yl = y ? `vs ${fmtDate(y.date)}` : "";
-  const tile = (cls, label, value, delta, key, extra) => h("div", { class: "card tile " + cls },
-    h("div", { class: "label" }, label), h("div", { class: "value" }, value),
-    h("div", { class: "delta" }, delta || " "),
-    key ? (cls === "hero" ? spark(S.map(p => p[key]), 480, 96) : spark(S.map(p => p[key]))) : null, extra);
-  return h("section", { class: "kpis", "aria-label": "Headline numbers" },
-    tile("hero", "Companies on the list", c.total, deltaText(c.total, y && y.total, yl), "total"),
-    tile("", "PN17", c.pn17, deltaText(c.pn17, y && y.pn17, yl), "pn17"),
-    tile("", "GN3", c.gn3, deltaText(c.gn3, y && y.gn3, yl), "gn3"),
-    tile("", "Share of Bursa-listed", c.pct != null ? c.pct.toFixed(2) + "%" : "–",
-      c.listed ? `of ${c.listed.toLocaleString()} companies` : "", null));
+  const pub = D.series.filter(p => !p.reconstructed);
+  const peak = pub.reduce((m, p) => p.total > m.total ? p : m, pub[0]);
+  const pct = n => Math.min(100, Math.max(0, n / peak.total * 100));
+  const level = Math.round(pct(c.total));
+  const tank = h("div", { class: "tank" },
+    h("div", { class: "track", role: "img",
+        "aria-label": `${c.total} companies on the list, ${c.pn17} PN17 and ${c.gn3} GN3: ${level}% of the ${peak.total} peak on a published list` },
+      h("i", { class: "seg-pn17", style: `--w:${pct(c.pn17)}%` }), h("i", { class: "seg-gn3", style: `--w:${pct(c.gn3)}%` })),
+    h("div", { class: "tank-legend" },
+      h("span", {}, h("i", { style: "background:var(--s1)" }), h("b", {}, c.pn17), " PN17"),
+      h("span", {}, h("i", { style: "background:color-mix(in srgb, var(--s1) 45%, transparent)" }), h("b", {}, c.gn3), " GN3")),
+    h("div", { class: "tank-note" }, `Tank = level against the peak of ${peak.total} companies (${fmtDate(peak.date)}).`));
+  return h("section", { class: "card hero", "aria-label": "Companies on the list now" },
+    h("div", { class: "text" },
+      h("div", { class: "label" }, "Companies on the list"), h("div", { class: "value" }, c.total),
+      h("div", { class: "delta" }, deltaText(c.total, y && y.total, yl) || " ")),
+    tank,
+    h("div", { class: "under" }, h("span", { class: "delta" },
+      c.pct != null ? `${c.pct.toFixed(2)}% of ${c.listed ? c.listed.toLocaleString() + " " : ""}Bursa-listed companies` : "")));
 }
 
 /* ---------- generic line chart ---------- */
@@ -586,19 +628,22 @@ function seg(label, opts, cur, set) {
 function render() {
   const app = $("#app");
   const y = window.scrollY;
-  app.replaceChildren(
-    kpis(),
-    h("section", { class: "card", "aria-label": "Key insights" }, h("h2", { style: "margin-bottom:8px" }, "What’s new"), h("ul", { class: "insights" }, D.insights.map(i => h("li", {}, i)))),
+  const half = (cls, el) => { el.classList.add(cls); return el; };
+  const crew = h("section", { class: "group", "aria-label": "The list now" },
+    h("div", { class: "group-head" }, h("h2", {}, "On the list now"), h("p", {}, "Who is listed and for how long")),
+    half("half", hero()),
+    half("half", h("section", { class: "card", "aria-label": "Key insights" }, h("h2", { style: "margin-bottom:8px" }, "What’s new"),
+      h("ul", { class: "insights" }, D.insights.map(i => h("li", {}, i))))),
+    tenureCard());
+  const path = h("section", { class: "group", "aria-label": "How it changed" },
+    h("div", { class: "group-head" }, h("h2", {}, "Over time"), h("p", {}, "How the list changed")),
     h("div", { class: "filters", role: "region", "aria-label": "Filters" },
       seg("Range", [["all", "All"], ["5y", "5 yrs"], ["1y", "1 yr"], ["6m", "6 mo"]], state.range, v => state.range = v),
       seg("List", [["ALL", "Both"], ["PN17", "PN17"], ["GN3", "GN3"]], state.type, v => state.type = v)),
-    h("div", { class: "grid" },
-      h("div", { class: "span-12" }, trendCard()),
-      h("div", { class: "span-6" }, shareCard()),
-      h("div", { class: "span-6" }, yearlyCard()),
-      h("div", { class: "span-12" }, tenureCard()),
-      h("div", { class: "span-12" }, eventsCard()),
-      h("div", { class: "span-12" }, companiesCard())),
+    trendCard(), half("half", shareCard()), half("half", yearlyCard()), eventsCard());
+  app.replaceChildren(
+    h("div", { class: "groups" }, crew, path),
+    companiesCard(),
     ...(A && A.status === "ok" ? [analyticsSection()] : []));  // never pass null: replaceChildren would print "null"
   window.scrollTo(0, y);
 }
@@ -643,11 +688,12 @@ async function main() {
     : `${Math.floor(hrs / 24)} day${Math.floor(hrs / 24) > 1 ? "s" : ""} ago`;
   const outdated = hrs > 36;
   const failed = D.last_check && D.last_check.status === "failure";
-  $("#fresh").textContent = outdated ? `⚠ Data may be out of date · last updated ${when}` : `Checked ${when}`;
+  $("#fresh").textContent = outdated ? `Data may be out of date · last updated ${when}` : `Checked ${when}`;
+  $("#fresh").classList.toggle("alert", outdated);
   $("#fresh").title = `Last successful check: ${okAt}` + (failed && !outdated ? " · the latest attempt failed and will be retried" : "");
   $("#foot").replaceChildren(
     h("div", {}, `Source: ${D.source}. ${D.n_snapshots} published lists since ${fmtDate(D.first_snapshot)}${D.n_reconstructed ? `, plus ${D.n_reconstructed} points reconstructed from news and filings` : ""}. For information only — not investment advice.`),
-    D.data_quality.length ? h("div", {}, "Data notes:", h("ul", {}, D.data_quality.map(n => h("li", {}, n)))) : null);
+    ...(D.data_quality.length ? [h("div", {}, "Data notes:", h("ul", {}, D.data_quality.map(n => h("li", {}, n))))] : []));
   render();
 }
 main();
